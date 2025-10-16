@@ -1,0 +1,13 @@
+function X=remontee(A,b)
+
+[n,m]=size(A);
+X(n)=b(n)/A(n,n);
+
+S=0
+
+for i=n-1:-1:1
+    for j=i+1:n
+        S=S+A(i,j)*X(j);
+    end
+        X(i)=(b(i)-S)/A(i,i);
+end
